@@ -1,0 +1,25 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const partner_1 = require("../controller/partner");
+const parnterRouter = express_1.default.Router();
+parnterRouter.get("/partner/getAllvendors", partner_1.getAllVendors);
+parnterRouter.post("/partner/createVendor", partner_1.createVendor);
+parnterRouter.post("/partner/createVehicle", partner_1.createVehicle);
+parnterRouter.get("/partner/getVehicles", partner_1.getAllVehicles);
+parnterRouter.patch("/partner/updateVendor/:id", partner_1.updateVendorDetails);
+parnterRouter.delete("/partner/deleteVendor/:id", partner_1.deleteVendor);
+parnterRouter.patch("/partner/updateVehicle/:id", partner_1.updateVehicleDetails);
+parnterRouter.delete("/partner/deleteVehicle/:id", partner_1.deleteVehicle);
+parnterRouter.post("/partner/getVehicleById/:id", partner_1.getVehicleById);
+parnterRouter.post("/partner/getBillLRForClient", partner_1.getBillLRForClient);
+parnterRouter.post("/partner/filterFMLRByVendor/:branchId", partner_1.filterFMLRByVendorForBranch);
+parnterRouter.post("/partner/filterFMLRByVendor", partner_1.filterFMLRByVendor);
+parnterRouter.get("/partner/getVendorForPage", partner_1.getVendorForPage);
+parnterRouter.get("/partner/filterVendorByName/:name", partner_1.filterVendorByName);
+parnterRouter.get("/partner/getClientForPage", partner_1.getClientForPage);
+parnterRouter.get("/partner/filterClientByName/:name", partner_1.filterClientByName);
+exports.default = parnterRouter;
